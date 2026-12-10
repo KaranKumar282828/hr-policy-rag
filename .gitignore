@@ -1,3 +1,7 @@
 hrpolicyrag
 
 .env
+
+extra.py
+
+data\faiss_index
