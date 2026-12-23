@@ -1,8 +1,13 @@
 """Command-line demo of the HR Policy Assistant. Run with: python main.py"""
 
 from hr_assistant.pipeline import build_hr_assistant, ask
+from hr_assistant.logger import get_ignore
+
+
+logger = get_ignore(__name__)
 
 def main():
+    logger.info("=== CLI run started ===")
     print("Building the HR policy assistant...")
 
     agent = build_hr_assistant()
@@ -25,6 +30,8 @@ def main():
         print("ANSWER:", answer)
         print("=" * 60)
         print()
+
+        logger.info("=== CLI run finished ===")
         
 
 

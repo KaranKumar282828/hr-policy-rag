@@ -1,0 +1,24 @@
+2026-12-20 18:33:07,369 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-20 18:33:07,370 | INFO | hr_assistant.pipeline | Vector store already exist on disk, reusing
+2026-12-20 18:33:07,371 | INFO | hr_assistant.vector_store | Loading FAISS index from data\faiss_index
+2026-12-20 18:33:07,372 | INFO | hr_assistant.embeddings | Initializing embeddings model jina-embeddings-v2-base-en
+2026-12-20 18:33:07,381 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-12-20 18:33:07,382 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-12-20 18:33:07,383 | INFO | faiss.loader | Loading faiss.
+2026-12-20 18:33:07,465 | INFO | faiss.loader | Successfully loaded faiss.
+2026-12-20 18:33:07,496 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-20 18:33:07,502 | INFO | hr_assistant.llm | Initializing LLM openai/gpt-oss-20b
+2026-12-20 18:33:07,860 | INFO | hr_assistant.agent | Creating HR agent with 1 tool(s)
+2026-12-20 18:33:07,872 | INFO | hr_assistant.agent | HR agent ready
+2026-12-20 18:33:07,872 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-12-20 22:37:43,364 | ERROR | asyncio | Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Anaconda3\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\Anaconda3\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host

@@ -1,0 +1,32 @@
+2026-12-20 15:04:27,944 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-20 15:04:27,946 | INFO | hr_assistant.pipeline | Vector store already exist on disk, reusing
+2026-12-20 15:04:27,946 | INFO | hr_assistant.vector_store | Loading FAISS index from data\faiss_index
+2026-12-20 15:04:27,947 | INFO | hr_assistant.embeddings | Initializing embeddings model jina-embeddings-v2-base-en
+2026-12-20 15:04:27,956 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-12-20 15:04:27,957 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-12-20 15:04:27,958 | INFO | faiss.loader | Loading faiss.
+2026-12-20 15:04:28,540 | INFO | faiss.loader | Successfully loaded faiss.
+2026-12-20 15:04:28,609 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-20 15:04:28,614 | INFO | hr_assistant.llm | Initializing LLM openai/gpt-oss-20b
+2026-12-20 15:04:29,033 | INFO | hr_assistant.agent | Creating HR agent with 1 tool(s)
+2026-12-20 15:04:29,043 | INFO | hr_assistant.agent | HR agent ready
+2026-12-20 15:04:29,043 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-12-20 15:38:20,199 | INFO | __main__ | === Streamlit run: new question recieved ===
+2026-12-20 15:38:20,203 | INFO | hr_assistant.pipeline | User question: hello how are you
+2026-12-20 15:38:22,212 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-20 15:38:22,249 | INFO | hr_assistant.pipeline | Final answer: Hello! I’m doing great—thanks for asking. How can I help you today?
+2026-12-20 15:39:38,114 | INFO | __main__ | === Streamlit run: new question recieved ===
+2026-12-20 15:39:38,119 | INFO | hr_assistant.pipeline | User question: tell me about leave policy
+2026-12-20 15:39:45,303 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-20 15:39:45,314 | INFO | hr_assistant.tools | search_hr_policy called with query: leave policy
+2026-12-20 15:39:48,804 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-20 15:39:49,606 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-20 15:39:50,221 | INFO | hr_assistant.pipeline | Final answer: Sure thing! Here’s a quick rundown of our leave policy:
+
+| **Type of Leave** | **Entitlement** | **Key Points** |
+|-------------------|-----------------|----------------|
+| **Annual (Paid) Leave** | 20 days per calendar year | • Submit requests via the HR portal at least **5 working days** in advance.<br>• Unused days can be carried forward, but only up to **5 days** into the next year. |
+| **Sick Leave** | 10 paid days per year | • Separate from annual leave.<br>• For sick leave longer than **2 consecutive days**, a medical certificate is required. |
+
+If you need to plan a vacation or take sick leave, just log into the HR portal and submit your request. If you have any more questions or need help with the process, feel free to let me know!
